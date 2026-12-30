@@ -1,7 +1,6 @@
 package tn.esprit.saber_aicha_4cce10.service;
-
-import tn.esprit.saber_aicha_4cce10.entities.Client;
 import java.util.List;
+import tn.esprit.saber_aicha_4cce10.entities.Client;
 
 public interface IClientService {
     Client create(Client client);

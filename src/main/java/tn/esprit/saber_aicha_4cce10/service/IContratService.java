@@ -1,7 +1,6 @@
 package tn.esprit.saber_aicha_4cce10.service;
-
-import tn.esprit.saber_aicha_4cce10.entities.Contrat;
 import java.util.List;
+import tn.esprit.saber_aicha_4cce10.entities.Contrat;
 
 public interface IContratService {
     Contrat create(Contrat contrat);
@@ -9,4 +8,5 @@ public interface IContratService {
     List<Contrat> findAll();
     Contrat update(Long id, Contrat contrat);
     void deleteById(Long id);
+    Contrat addWithPayments(Contrat contrat);
 }

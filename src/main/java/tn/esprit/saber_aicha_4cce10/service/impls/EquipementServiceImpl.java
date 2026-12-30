@@ -1,13 +1,12 @@
 package tn.esprit.saber_aicha_4cce10.service.impls;
 
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.saber_aicha_4cce10.entities.Equipement;
 import tn.esprit.saber_aicha_4cce10.exception.ResourceNotFoundException;
 import tn.esprit.saber_aicha_4cce10.repository.IEquipementRepository;
 import tn.esprit.saber_aicha_4cce10.service.IEquipementService;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -20,9 +19,7 @@ public class EquipementServiceImpl implements IEquipementService {
         if (equipement.getId() != null) {
             throw new IllegalArgumentException("Un nouvel équipement ne doit pas avoir d'identifiant");
         }
-        if (equipement.getNom() == null || equipement.getNom().isBlank()) {
-            throw new IllegalArgumentException("Le nom de l'équipement est obligatoire");
-        }
+        verifier(equipement);
         return equipementRepository.save(equipement);
     }
 
@@ -39,6 +36,7 @@ public class EquipementServiceImpl implements IEquipementService {
 
     @Override
     public Equipement update(Long id, Equipement equipement) {
+        verifier(equipement);
         Equipement existant = findById(id);
         existant.setNom(equipement.getNom());
         existant.setDescription(equipement.getDescription());
@@ -51,5 +49,11 @@ public class EquipementServiceImpl implements IEquipementService {
             throw new ResourceNotFoundException("Equipement", id);
         }
         equipementRepository.deleteById(id);
+    }
+
+    private void verifier(Equipement equipement) {
+        if (equipement.getNom() == null || equipement.getNom().isBlank()) {
+            throw new IllegalArgumentException("Le libellé de l'équipement est obligatoire");
+        }
     }
 }

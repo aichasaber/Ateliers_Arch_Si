@@ -1,7 +1,6 @@
 package tn.esprit.saber_aicha_4cce10.service;
-
-import tn.esprit.saber_aicha_4cce10.entities.Equipement;
 import java.util.List;
+import tn.esprit.saber_aicha_4cce10.entities.Equipement;
 
 public interface IEquipementService {
     Equipement create(Equipement equipement);

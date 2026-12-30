@@ -1,13 +1,11 @@
 package tn.esprit.saber_aicha_4cce10.service.impls;
-
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.saber_aicha_4cce10.entities.Maintenance;
 import tn.esprit.saber_aicha_4cce10.exception.ResourceNotFoundException;
 import tn.esprit.saber_aicha_4cce10.repository.IMaintenanceRepository;
 import tn.esprit.saber_aicha_4cce10.service.IMaintenanceService;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -20,9 +18,7 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
         if (maintenance.getId() != null) {
             throw new IllegalArgumentException("Une nouvelle maintenance ne doit pas avoir d'identifiant");
         }
-        if (maintenance.getCout() < 0) {
-            throw new IllegalArgumentException("Le coût ne peut pas être négatif");
-        }
+        verifier(maintenance);
         return maintenanceRepository.save(maintenance);
     }
 
@@ -39,11 +35,12 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
 
     @Override
     public Maintenance update(Long id, Maintenance maintenance) {
-        Maintenance existant = findById(id);
-        existant.setDateMaintenance(maintenance.getDateMaintenance());
-        existant.setDescription(maintenance.getDescription());
-        existant.setCout(maintenance.getCout());
-        return maintenanceRepository.save(existant);
+        verifier(maintenance);
+        Maintenance existante = findById(id);
+        existante.setDateMaintenance(maintenance.getDateMaintenance());
+        existante.setDescription(maintenance.getDescription());
+        existante.setCout(maintenance.getCout());
+        return maintenanceRepository.save(existante);
     }
 
     @Override
@@ -52,5 +49,11 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
             throw new ResourceNotFoundException("Maintenance", id);
         }
         maintenanceRepository.deleteById(id);
+    }
+
+    private void verifier(Maintenance maintenance) {
+        if (maintenance.getCout() < 0) {
+            throw new IllegalArgumentException("Le coût ne peut pas être négatif");
+        }
     }
 }

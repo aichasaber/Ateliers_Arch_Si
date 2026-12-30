@@ -1,13 +1,12 @@
 package tn.esprit.saber_aicha_4cce10.service.impls;
 
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.saber_aicha_4cce10.entities.Client;
 import tn.esprit.saber_aicha_4cce10.exception.ResourceNotFoundException;
 import tn.esprit.saber_aicha_4cce10.repository.IClientRepository;
 import tn.esprit.saber_aicha_4cce10.service.IClientService;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -20,12 +19,7 @@ public class ClientServiceImpl implements IClientService {
         if (client.getId() != null) {
             throw new IllegalArgumentException("Un nouveau client ne doit pas avoir d'identifiant");
         }
-        if (client.getNom() == null || client.getNom().isBlank()) {
-            throw new IllegalArgumentException("Le nom du client est obligatoire");
-        }
-        if (client.getEmail() == null || client.getEmail().isBlank()) {
-            throw new IllegalArgumentException("L'email du client est obligatoire");
-        }
+        verifier(client);
         return clientRepository.save(client);
     }
 
@@ -42,6 +36,7 @@ public class ClientServiceImpl implements IClientService {
 
     @Override
     public Client update(Long id, Client client) {
+        verifier(client);
         Client existant = findById(id);
         existant.setNom(client.getNom());
         existant.setPrenom(client.getPrenom());
@@ -56,5 +51,12 @@ public class ClientServiceImpl implements IClientService {
             throw new ResourceNotFoundException("Client", id);
         }
         clientRepository.deleteById(id);
+    }
+
+    private void verifier(Client client) {
+        if (client.getNom() == null || client.getNom().isBlank()
+                || client.getEmail() == null || client.getEmail().isBlank()) {
+            throw new IllegalArgumentException("Le nom et l'e-mail du client sont obligatoires");
+        }
     }
 }

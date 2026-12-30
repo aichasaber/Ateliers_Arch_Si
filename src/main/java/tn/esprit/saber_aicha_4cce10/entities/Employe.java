@@ -1,5 +1,4 @@
 package tn.esprit.saber_aicha_4cce10.entities;
-
 import jakarta.persistence.*;
 import lombok.*;
 

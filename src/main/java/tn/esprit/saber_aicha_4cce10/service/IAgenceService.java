@@ -1,7 +1,7 @@
 package tn.esprit.saber_aicha_4cce10.service;
 
-import tn.esprit.saber_aicha_4cce10.entities.Agence;
 import java.util.List;
+import tn.esprit.saber_aicha_4cce10.entities.Agence;
 
 public interface IAgenceService {
     Agence create(Agence agence);
